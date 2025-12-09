@@ -1,0 +1,223 @@
+/*************************************
+  WELCOME PAGE - ELEGANTE E DISCRETA
+  Foco no vídeo de fundo, menos efeitos
+*************************************/
+
+/* Container principal minimalista */
+.welcome-page-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Vídeo de fundo como estrela principal */
+.welcome-page-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(70%) contrast(105%);
+}
+
+/* Overlay sutil para melhor legibilidade */
+.welcome-page-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 27, 42, 0.2) 0%,
+    rgba(13, 27, 42, 0.4) 50%,
+    rgba(13, 27, 42, 0.7) 100%
+  );
+  z-index: 1;
+}
+
+/* Conteúdo limpo e discreto */
+.welcome-page-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 40px;
+  text-align: center;
+  background: rgba(17, 40, 63, 0.4);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(61, 169, 252, 0.2);
+  margin: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Logo simplificada */
+.welcome-page-logo-container {
+  margin-bottom: 30px;
+}
+
+.welcome-page-logo {
+  width: 200px;
+  height: auto;
+  opacity: 0.95;
+  transition: opacity 0.3s ease;
+}
+
+.welcome-page-logo:hover {
+  opacity: 1;
+}
+
+/* Título elegante */
+.welcome-page-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.welcome-page-title span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Descrição legível */
+.welcome-page-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 500px;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Botão clean */
+.welcome-page-button-container {
+  display: inline-block;
+}
+
+.welcome-page-button {
+  background: rgba(61, 169, 252, 0.9);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 45px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-page-button:hover {
+  background: rgba(61, 169, 252, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-page-button:active {
+  transform: translateY(0);
+}
+
+/* Versão ainda mais limpa para telas grandes */
+@media (min-width: 1024px) {
+  .welcome-page-content {
+    background: rgba(17, 40, 63, 0.3);
+    backdrop-filter: blur(5px);
+  }
+  
+  .welcome-page-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(13, 27, 42, 0.1) 0%,
+      rgba(13, 27, 42, 0.3) 50%,
+      rgba(13, 27, 42, 0.5) 100%
+    );
+  }
+  
+  .welcome-page-video {
+    filter: brightness(75%) contrast(110%);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .welcome-page-content {
+    max-width: 90%;
+    padding: 30px 25px;
+    margin: 15px;
+    backdrop-filter: blur(6px);
+  }
+  
+  .welcome-page-logo {
+    width: 180px;
+  }
+  
+  .welcome-page-title {
+    font-size: 2.2rem;
+  }
+  
+  .welcome-page-description {
+    font-size: 1rem;
+    padding: 0;
+  }
+  
+  .welcome-page-button {
+    padding: 14px 40px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-page-container {
+    padding: 10px;
+  }
+  
+  .welcome-page-content {
+    padding: 25px 20px;
+    border-radius: 14px;
+    margin: 10px;
+    backdrop-filter: blur(4px);
+  }
+  
+  .welcome-page-logo {
+    width: 160px;
+  }
+  
+  .welcome-page-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  .welcome-page-description {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+  
+  .welcome-page-button {
+    padding: 12px 35px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+  }
+  
+  .welcome-page-video {
+    filter: brightness(65%) contrast(100%);
+  }
+}
+
+/* Suporte para navegadores sem backdrop-filter */
+@supports not (backdrop-filter: blur(8px)) {
+  .welcome-page-content {
+    background: rgba(17, 40, 63, 0.7);
+  }
+}

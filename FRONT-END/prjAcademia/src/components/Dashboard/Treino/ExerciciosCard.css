@@ -1,0 +1,287 @@
+/* ExerciciosCard.css - Estilo Exclusivo (EC) atualizado */
+/* ===============================
+   CARD — ESTILO EXCLUSIVO (EC) 
+   =============================== */
+
+.ec-card {
+  background: linear-gradient(145deg, #0E1A2B 0%, #152642 100%);
+  border: 2px solid #1c2a3a;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 140, 255, 0.15);
+  position: relative;
+}
+
+.ec-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(43, 143, 255, 0.35);
+  border-color: #2b8fff;
+}
+
+/* ===============================
+   IMAGEM
+   =============================== */
+
+.ec-img-wrapper {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: #06101d;
+}
+
+.ec-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.8);
+  transition: all 0.5s ease;
+}
+
+.ec-card:hover .ec-img {
+  transform: scale(1.08);
+  filter: brightness(1) saturate(1);
+}
+
+/* Overlay suave */
+.ec-img-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 20, 35, 0.9), transparent);
+}
+
+/* ===============================
+   INFORMAÇÕES DO CARD - ESTILO SUPINO RETO
+   =============================== */
+
+.ec-info {
+  padding: 30px;
+  color: #d8e6ff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CABEÇALHO DO EXERCÍCIO - ESTILO IMAGEM */
+.ec-header {
+  margin-bottom: 25px;
+}
+
+.ec-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #68c1ff;
+  margin-bottom: 15px;
+  text-shadow: 0 0 12px rgba(0, 140, 255, 0.4);
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.ec-series {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2b8fff;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background: rgba(43, 143, 255, 0.1);
+  border-radius: 10px;
+  border-left: 4px solid #2b8fff;
+}
+
+/* LINHA DIVISÓRIA - ESTILO IMAGEM */
+.ec-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #2b8fff 50%, transparent 100%);
+  margin: 25px 0;
+  opacity: 0.3;
+}
+
+/* SEÇÕES DE CONTEÚDO - ESTILO IMAGEM */
+.ec-section {
+  margin-bottom: 25px;
+}
+
+.ec-section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #68c1ff;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ec-section-title::before {
+  content: "•";
+  color: #2b8fff;
+  font-size: 1.8rem;
+}
+
+.ec-instructions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ec-instructions li {
+  color: #b6c7d9;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.ec-instructions li::before {
+  content: "→";
+  color: #2b8fff;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.ec-goal-text {
+  color: #b6c7d9;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  padding: 15px 20px;
+  background: rgba(104, 193, 255, 0.05);
+  border-radius: 10px;
+  border-left: 4px solid #68c1ff;
+}
+
+/* ===============================
+   BOTÕES DE AÇÃO - ESTILO IMAGEM
+   =============================== */
+
+.ec-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #1c2a3a;
+}
+
+.ec-tipo-badge {
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  color: #0E1A2B;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ec-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #2b8fff;
+  border-radius: 12px;
+  padding: 12px 24px;
+  color: #2b8fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.ec-btn:hover:not(:disabled) {
+  background: #2b8fff;
+  color: #0E1A2B;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 143, 255, 0.3);
+}
+
+.ec-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Estados do botão */
+.ec-btn-no-carrinho {
+  border-color: #68c1ff;
+  background: rgba(104, 193, 255, 0.1);
+  color: #68c1ff;
+}
+
+.ec-btn-adicionado {
+  border-color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+}
+
+.ec-btn-adicionado:hover:not(:disabled) {
+  background: #00ff88;
+  color: #0E1A2B;
+  box-shadow: 0 8px 20px rgba(0, 255, 136, 0.3);
+}
+
+/* ===============================
+   RESPONSIVIDADE
+   =============================== */
+
+@media (max-width: 768px) {
+  .ec-img-wrapper {
+    height: 200px;
+  }
+  
+  .ec-info {
+    padding: 20px;
+  }
+  
+  .ec-title {
+    font-size: 1.8rem;
+  }
+  
+  .ec-series {
+    font-size: 1.1rem;
+  }
+  
+  .ec-section-title {
+    font-size: 1.2rem;
+  }
+  
+  .ec-instructions li,
+  .ec-goal-text {
+    font-size: 1rem;
+  }
+  
+  .ec-actions {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .ec-tipo-badge {
+    align-self: center;
+  }
+  
+  .ec-btn {
+    justify-content: center;
+  }
+}
+
+/* ===============================
+   ANIMAÇÕES ESPECIAIS
+   =============================== */
+
+@keyframes ec-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.ec-btn-adicionado {
+  animation: ec-pulse 0.6s ease;
+}

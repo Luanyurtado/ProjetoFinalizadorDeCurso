@@ -1,0 +1,488 @@
+/* TreinosPages.css - Estilo Modularizado Completo */
+.treinos-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0f1a 0%, #1a2434 100%);
+  color: #ffffff;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HEADER E NAVEGAÇÃO */
+.treinos-page .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.treinos-page .back-icon {
+  background: rgba(43, 143, 255, 0.1);
+  border: 2px solid #2b8fff;
+  color: #2b8fff;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+}
+
+.treinos-page .back-icon:hover {
+  background: #2b8fff;
+  color: #0a0f1a;
+  transform: translateX(-2px);
+  box-shadow: 0 0 15px rgba(43, 143, 255, 0.5);
+}
+
+.treinos-page h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 20px 0 40px 0;
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(43, 143, 255, 0.3);
+}
+
+/* CATEGORIAS GRID */
+.treinos-page .categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.treinos-page .categoria-card {
+  background: linear-gradient(145deg, #0E1A2B 0%, #152642 100%);
+  border: 2px solid #1c2a3a;
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.treinos-page .categoria-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(43, 143, 255, 0.3);
+  border-color: #2b8fff;
+}
+
+.treinos-page .categoria-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8);
+  transition: filter 0.3s ease;
+}
+
+.treinos-page .categoria-card:hover img {
+  filter: brightness(1);
+}
+
+.treinos-page .categoria-card span {
+  display: block;
+  padding: 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(14, 26, 43, 0.95);
+  color: #68c1ff;
+  transition: all 0.3s ease;
+}
+
+.treinos-page .categoria-card:hover span {
+  color: #2b8fff;
+  background: rgba(43, 143, 255, 0.1);
+}
+
+/* CATEGORIA DETALHE */
+.treinos-page .categoria-detalhe {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.treinos-page .imagem-capa {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border: 2px solid #1c2a3a;
+}
+
+.treinos-page .imagem-capa img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.treinos-page .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(43, 143, 255, 0.4) 0%, rgba(104, 193, 255, 0.4) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.treinos-page .overlay h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  background: rgba(14, 26, 43, 0.8);
+  padding: 15px 30px;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* SERIES LIST */
+.treinos-page .series-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.treinos-page .serie-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.treinos-page .serie-card {
+  flex: 1;
+  background: linear-gradient(135deg, #0E1A2B 0%, #152642 100%);
+  border: 2px solid #1c2a3a;
+  border-radius: 15px;
+  padding: 25px 30px;
+  color: #d8e6ff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.treinos-page .serie-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(43, 143, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.treinos-page .serie-card:hover {
+  border-color: #2b8fff;
+  transform: translateX(10px);
+  box-shadow: 0 8px 25px rgba(43, 143, 255, 0.3);
+  color: #68c1ff;
+}
+
+.treinos-page .serie-card:hover::before {
+  left: 100%;
+}
+
+/* SERIE DETALHE */
+.treinos-page .serie-detalhe {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.treinos-page .carrinho-btn {
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  color: #0a0f1a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.treinos-page .carrinho-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 143, 255, 0.4);
+  color: #0a0f1a;
+}
+
+.treinos-page .carrinho-btn.grande {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+}
+
+/* EXERCICIOS LIST - AGORA EM GRID */
+.treinos-page .exercicios-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+/* INTEGRAÇÃO COM EC-CARDS NO GRID */
+.treinos-page .ec-card {
+  margin-bottom: 0;
+  border: 2px solid #1c2a3a;
+  height: fit-content;
+  transition: all 0.3s ease;
+}
+
+.treinos-page .ec-card:hover {
+  border-color: #2b8fff;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(43, 143, 255, 0.2);
+}
+
+/* ESTADOS E ERROS */
+.treinos-page .loading {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #68c1ff;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0E1A2B 0%, #152642 100%);
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 50px auto;
+  border: 2px solid #1c2a3a;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.treinos-page .error-container {
+  background: linear-gradient(135deg, #0E1A2B 0%, #152642 100%);
+  border: 2px solid #ff4444;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  max-width: 600px;
+  margin: 50px auto;
+  box-shadow: 0 12px 40px rgba(255, 68, 68, 0.2);
+}
+
+.treinos-page .error-container h2 {
+  color: #ff6b6b;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.treinos-page .error-container p {
+  margin-bottom: 25px;
+  line-height: 1.6;
+  color: #b6c7d9;
+}
+
+.treinos-page .tentar-novamente-btn,
+.treinos-page .atualizar-btn {
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  color: #0a0f1a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 25px;
+}
+
+.treinos-page .tentar-novamente-btn:hover,
+.treinos-page .atualizar-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 143, 255, 0.4);
+}
+
+.treinos-page .dicas {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  border: 1px solid #1c2a3a;
+}
+
+.treinos-page .dicas h3 {
+  color: #68c1ff;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.treinos-page .dicas ul {
+  text-align: left;
+  color: #b6c7d9;
+  line-height: 1.8;
+  padding-left: 20px;
+}
+
+.treinos-page .dicas li {
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.treinos-page .dicas li::before {
+  content: "•";
+  color: #2b8fff;
+  font-weight: bold;
+  position: absolute;
+  left: -15px;
+}
+
+.treinos-page .dicas code {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #68c1ff;
+  border: 1px solid #1c2a3a;
+}
+
+.treinos-page .sem-treinos {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0E1A2B 0%, #152642 100%);
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 50px auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  border: 2px solid #1c2a3a;
+}
+
+.treinos-page .sem-treinos p {
+  margin-bottom: 20px;
+  color: #b6c7d9;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .treinos-page {
+    padding: 15px;
+  }
+  
+  .treinos-page h2 {
+    font-size: 2rem;
+    margin: 15px 0 30px 0;
+  }
+  
+  .treinos-page .categorias-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .treinos-page .categoria-card span {
+    font-size: 1.2rem;
+    padding: 15px;
+  }
+  
+  .treinos-page .imagem-capa img {
+    height: 200px;
+  }
+  
+  .treinos-page .overlay h3 {
+    font-size: 1.8rem;
+    padding: 12px 20px;
+  }
+  
+  .treinos-page .serie-card {
+    padding: 20px;
+    font-size: 1.1rem;
+  }
+  
+  .treinos-page .header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .treinos-page .carrinho-btn.grande {
+    align-self: stretch;
+    text-align: center;
+    justify-content: center;
+  }
+  
+  .treinos-page .serie-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .treinos-page .serie-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .treinos-page .error-container,
+  .treinos-page .sem-treinos {
+    margin: 30px auto;
+    padding: 30px 20px;
+  }
+  
+  /* GRID RESPONSIVO PARA MOBILE */
+  .treinos-page .exercicios-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ANIMAÇÕES PARA O GRID */
+@keyframes grid-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.treinos-page .exercicios-list {
+  animation: grid-fadeIn 0.5s ease-out;
+}
+
+.treinos-page .ec-card {
+  animation: grid-fadeIn 0.5s ease-out;
+}
+
+/* SCROLLBAR PERSONALIZADA */
+.treinos-page ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.treinos-page ::-webkit-scrollbar-track {
+  background: #0a0f1a;
+  border-radius: 4px;
+}
+
+.treinos-page ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  border-radius: 4px;
+}
+
+.treinos-page ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2b8fff 0%, #68c1ff 100%);
+}   

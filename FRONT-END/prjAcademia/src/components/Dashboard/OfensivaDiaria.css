@@ -1,0 +1,244 @@
+.ofensiva-container {
+  background: linear-gradient(145deg, #11283F 0%, #15293A 100%);
+  border: 2px solid #1B2F47;
+  border-radius: 16px;
+  padding: 25px 20px;
+  margin: 20px 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ofensiva-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3DA9FC, #00ff88, #3DA9FC);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.ofensiva-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.emoji {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 8px rgba(61, 169, 252, 0.5));
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.ofensiva-top h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #68C1FF 0%, #3DA9FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(61, 169, 252, 0.3);
+}
+
+.semana-box {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.dia {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #1B2F47;
+  border-radius: 10px;
+  padding: 12px 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6B8AAA;
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dia.ativo {
+  background: linear-gradient(135deg, #3DA9FC 0%, #2D8DDB 100%);
+  color: #0D1B2A;
+  border-color: #3DA9FC;
+  box-shadow: 0 4px 12px rgba(61, 169, 252, 0.3);
+  transform: translateY(-2px);
+}
+
+.dia.hoje {
+  border: 2px solid #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+}
+
+.dia.ativo.hoje {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  color: #0D1B2A;
+  border-color: #00ff88;
+}
+
+.indicador-hoje {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #00ff88;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.dia.ativo .indicador-hoje {
+  color: #0D1B2A;
+}
+
+.concluido {
+  color: #00ff88;
+  font-weight: 700;
+  margin: 15px 0 5px 0;
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.alerta {
+  color: #FFA500;
+  font-weight: 700;
+  margin: 15px 0 5px 0;
+  font-size: 1rem;
+  text-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+}
+
+.pendente {
+  color: #9BBBD4;
+  font-weight: 600;
+  margin: 15px 0 5px 0;
+  font-size: 1rem;
+}
+
+/* Estados de loading */
+.ofensiva-container:has(.carregando) {
+  opacity: 0.8;
+}
+
+/* Efeitos hover */
+.dia:not(.ativo):hover {
+  background: rgba(61, 169, 252, 0.1);
+  border-color: #3DA9FC;
+  color: #68C1FF;
+  transform: translateY(-1px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .ofensiva-container {
+    margin: 15px 10px;
+    padding: 20px 15px;
+    border-radius: 14px;
+  }
+  
+  .ofensiva-top {
+    gap: 10px;
+  }
+  
+  .ofensiva-top h2 {
+    font-size: 1.2rem;
+  }
+  
+  .emoji {
+    font-size: 1.8rem;
+  }
+  
+  .semana-box {
+    gap: 6px;
+  }
+  
+  .dia {
+    padding: 10px 4px;
+    font-size: 0.8rem;
+    min-height: 35px;
+  }
+  
+  .concluido,
+  .alerta,
+  .pendente {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ofensiva-container {
+    margin: 10px 8px;
+    padding: 18px 12px;
+    border-radius: 12px;
+  }
+  
+  .ofensiva-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .ofensiva-top h2 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  
+  .semana-box {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  
+  .dia {
+    padding: 8px 2px;
+    font-size: 0.75rem;
+    min-height: 32px;
+    border-radius: 8px;
+  }
+  
+  .indicador-hoje {
+    top: 2px;
+    right: 2px;
+    font-size: 8px;
+  }
+}
+
+/* Animações extras */
+.dia.ativo {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 4px 12px rgba(61, 169, 252, 0.3);
+  }
+  to {
+    box-shadow: 0 4px 20px rgba(61, 169, 252, 0.6);
+  }
+}
+
+/* Efeito de brilho para ofensiva ativa hoje */
+.ofensiva-container:has(.concluido) {
+  border-color: #00ff88;
+  box-shadow: 0 8px 30px rgba(0, 255, 136, 0.2);
+}

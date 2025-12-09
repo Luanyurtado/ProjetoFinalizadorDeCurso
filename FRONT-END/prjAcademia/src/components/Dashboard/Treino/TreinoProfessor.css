@@ -1,0 +1,150 @@
+.treino-professor-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background-color: #0d1117;
+  color: #e6edf3;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Painéis */
+.painel-esquerdo,
+.painel-direito {
+  flex: 1;
+  background-color: #161b22;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Inputs e labels */
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+/* Lista de exercícios */
+.lista-exercicios {
+  margin-top: 15px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.exercicio-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1c2128;
+  border: 1px solid #30363d;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.exercicio-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exercicio-info img {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.btn-selecionar {
+  background-color: #238636;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-selecionar:hover {
+  background-color: #2ea043;
+}
+
+/* Painel direito (cesta) */
+.lista-selecionados {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.lista-selecionados li {
+  display: flex;
+  justify-content: space-between;
+  background-color: #1c2128;
+  border: 1px solid #30363d;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.btn-remover {
+  background-color: #e5534b;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-remover:hover {
+  background-color: #c93c35;
+}
+
+/* Botão salvar */
+.btn-salvar {
+  width: 100%;
+  background-color: #238636;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-salvar:hover {
+  background-color: #2ea043;
+}
+
+/* Séries salvas */
+.series-salvas {
+  margin-top: 20px;
+}
+
+.serie-card {
+  background-color: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.serie-card h5 {
+  margin-bottom: 8px;
+  color: #79c0ff;
+}

@@ -1,0 +1,71 @@
+/* Dashboard.css */
+
+/* Estilo do cabeçalho do perfil do usuário */
+.user-profile-header {
+  display: flex;
+  justify-content: space-between; /* Organiza os itens nas extremidades */
+  align-items: center; /* Alinha verticalmente */
+  padding: 15px 20px; /* Espaçamento interno */
+  border-radius: 8px; /* Cantos arredondados */
+  margin-top: 30px;
+  margin-left: 15px;
+}
+
+.user-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-profile-icon {
+  font-size: 30px; /* Tamanho maior do ícone */
+  color: #fff; /* Cor do ícone branco */
+  cursor: pointer; /* Indica que é clicável */
+}
+
+.user-profile-icon:hover{
+  color: #236585;
+}
+
+.user-profile-details {
+  display: flex;
+  flex-direction: column; 
+}
+
+.user-profile-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+  color: #fff; /* Cor do texto do nome em branco */
+  cursor: pointer; /* Indica que é clicável */
+  transition: color 0.3s ease-in-out; /* Efeito suave ao passar o mouse */
+}
+
+.user-profile-name:hover {
+  color: #797979; /* Mudança de cor no hover para um cinza mais claro */
+}
+
+/* E-mail do usuário */
+.user-profile-email {
+  font-size: 14px;
+  color: #bbb; /* Cor de texto mais suave, em tom de cinza */
+  margin: 0;
+  transition: color 0.3s ease-in-out; /* Efeito suave ao passar o mouse */
+}
+
+/* Removendo o avatar do usuário (não é mais necessário) */
+.user-profile-avatar {
+  display: none; /* Removido, já que não há mais avatar */
+}
+
+/* Responsividade: em telas menores, o layout será ajustado */
+@media (max-width: 768px) {
+  .user-profile-header {
+    flex-direction: column; /* Coloca os itens em coluna nas telas pequenas */
+    align-items: flex-start;
+  }
+
+  .user-profile-info {
+    margin-bottom: 10px; /* Adiciona um espaçamento abaixo do nome e e-mail */
+  }
+}

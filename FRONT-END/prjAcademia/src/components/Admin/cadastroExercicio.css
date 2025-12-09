@@ -1,0 +1,320 @@
+/* CadastroExercicio.css - Tema Dark Azul Harmonioso - Layout Largo */
+
+/* Container principal */
+.cadastro-exercicio-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0D1B2A 0%, #1A2434 100%);
+  padding: 20px;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Overlay sutil */
+.cadastro-exercicio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 27, 42, 0.8);
+  z-index: 0;
+}
+
+/* Caixa de cadastro - MAIS LARGA */
+.cadastro-exercicio-box {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, #11283F 0%, #15293A 100%);
+  padding: 40px 35px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 650px; /* AUMENTADO de 500px para 650px */
+  border: 2px solid #1B2F47;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+/* Título */
+.cadastro-exercicio-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #68C1FF 0%, #3DA9FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 30px;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(61, 169, 252, 0.3);
+}
+
+/* Formulário */
+.cadastro-exercicio-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Input group */
+.cadastro-exercicio-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cadastro-exercicio-input-group label {
+  font-size: 0.95rem;
+  color: #9BBBD4;
+  font-weight: 600;
+  text-align: left;
+}
+
+.cadastro-exercicio-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #1B2F47;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #E8F1F5;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.cadastro-exercicio-input:focus {
+  border-color: #3DA9FC;
+  background: rgba(61, 169, 252, 0.1);
+  box-shadow: 0 0 20px rgba(61, 169, 252, 0.3);
+  outline: none;
+}
+
+.cadastro-exercicio-input::placeholder {
+  color: #6B8AAA;
+}
+
+/* Textarea específico */
+.cadastro-exercicio-input[rows] {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+/* Select específico */
+.cadastro-exercicio-input[type="select"] {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%233DA9FC' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.cadastro-exercicio-input option {
+  background: #11283F;
+  color: #E8F1F5;
+  padding: 10px;
+}
+
+/* Linha com inputs lado a lado - MAIS ESPAÇADOS */
+.cadastro-exercicio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px; /* AUMENTADO de 15px para 20px */
+}
+
+/* Container para campos lado a lado - NOVO */
+.cadastro-exercicio-double-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Botão */
+.cadastro-exercicio-btn {
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #3DA9FC 0%, #2D8DDB 100%);
+  color: #0D1B2A;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cadastro-exercicio-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(61, 169, 252, 0.4);
+}
+
+.cadastro-exercicio-btn:disabled {
+  background: linear-gradient(135deg, #6B8AAA 0%, #5A799C 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Mensagens de informação */
+.cadastro-exercicio-info {
+  background: rgba(13, 110, 253, 0.1);
+  border: 1px solid #0d6efd;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #0d6efd;
+}
+
+.cadastro-exercicio-warning {
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid #ffc107;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #ffc107;
+}
+
+.cadastro-exercicio-success {
+  background: rgba(25, 135, 84, 0.1);
+  border: 1px solid #198754;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #198754;
+}
+
+/* Texto de ajuda */
+.cadastro-exercicio-help {
+  font-size: 0.8rem;
+  color: #6B8AAA;
+  margin-top: 4px;
+  text-align: left;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .cadastro-exercicio-container {
+    padding: 15px;
+  }
+  
+  .cadastro-exercicio-box {
+    padding: 30px 25px;
+    border-radius: 16px;
+    max-width: 550px; /* AUMENTADO para mobile também */
+  }
+  
+  .cadastro-exercicio-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+  
+  .cadastro-exercicio-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .cadastro-exercicio-double-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .cadastro-exercicio-input {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+  
+  .cadastro-exercicio-btn {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cadastro-exercicio-container {
+    padding: 10px;
+  }
+  
+  .cadastro-exercicio-box {
+    padding: 25px 20px;
+    border-radius: 12px;
+    max-width: 100%;
+  }
+  
+  .cadastro-exercicio-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  
+  .cadastro-exercicio-form {
+    gap: 15px;
+  }
+  
+  .cadastro-exercicio-input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  
+  .cadastro-exercicio-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .cadastro-exercicio-input-group label {
+    font-size: 0.9rem;
+  }
+}
+
+/* Para telas muito grandes */
+@media (min-width: 1200px) {
+  .cadastro-exercicio-box {
+    max-width: 700px; /* AINDA MAIS LARGO em telas grandes */
+    padding: 45px 40px;
+  }
+}
+
+/* Animações */
+@keyframes cadastro-exercicio-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cadastro-exercicio-box {
+  animation: cadastro-exercicio-fadeIn 0.5s ease-out;
+}
+
+/* Estados de loading */
+.cadastro-exercicio-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Scrollbar personalizada para textarea */
+.cadastro-exercicio-input::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cadastro-exercicio-input::-webkit-scrollbar-track {
+  background: #1B2F47;
+  border-radius: 3px;
+}
+
+.cadastro-exercicio-input::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #68C1FF 0%, #3DA9FC 100%);
+  border-radius: 3px;
+}
+
+.cadastro-exercicio-input::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #3DA9FC 0%, #68C1FF 100%);
+}

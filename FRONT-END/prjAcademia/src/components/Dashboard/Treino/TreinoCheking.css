@@ -1,0 +1,360 @@
+/*TreinoCheking.css - Estilo Específico*/
+.treino-checking-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0f1a 0%, #1a2434 100%);
+  color: #ffffff;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HEADER */
+.treino-checking-page .header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.treino-checking-page .voltar-btn {
+  background: rgba(43, 143, 255, 0.1);
+  border: 2px solid #2b8fff;
+  color: #2b8fff;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  font-size: 1.2rem;
+}
+
+.treino-checking-page .voltar-btn:hover {
+  background: #2b8fff;
+  color: #0a0f1a;
+  transform: translateX(-2px);
+  box-shadow: 0 0 15px rgba(43, 143, 255, 0.5);
+}
+
+.treino-checking-page .header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(43, 143, 255, 0.3);
+  margin: 0;
+}
+
+/* LISTA DE EXERCÍCIOS */
+.treino-checking-page .exercicios-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* WRAPPER DO EXERCÍCIO */
+.treino-checking-page .exercicio-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: linear-gradient(145deg, #0E1A2B 0%, #152642 100%);
+  border: 2px solid #1c2a3a;
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.treino-checking-page .exercicio-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(43, 143, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.treino-checking-page .exercicio-wrapper:hover::before {
+  left: 100%;
+}
+
+.treino-checking-page .exercicio-wrapper:hover {
+  border-color: #2b8fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(43, 143, 255, 0.2);
+}
+
+/* ESTADO FEITO (CONCLUÍDO) */
+.treino-checking-page .exercicio-wrapper.feito {
+  border-color: #00ff88;
+  background: linear-gradient(145deg, #0E1A2B 0%, #0a2a1a 100%);
+}
+
+.treino-checking-page .exercicio-wrapper.feito::after {
+  content: "✓ CONCLUÍDO";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  color: #0a0f1a;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* CHECKBOX CUSTOMIZADO */
+.treino-checking-page .check-container {
+  position: relative;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.treino-checking-page .check-container input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.treino-checking-page .checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 28px;
+  width: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #2b8fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.treino-checking-page .checkmark::after {
+  content: "✓";
+  color: transparent;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.treino-checking-page .check-container input:checked ~ .checkmark {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  border-color: #00ff88;
+  transform: scale(1.1);
+}
+
+.treino-checking-page .check-container input:checked ~ .checkmark::after {
+  color: #0a0f1a;
+}
+
+.treino-checking-page .check-container:hover .checkmark {
+  border-color: #68c1ff;
+  box-shadow: 0 0 10px rgba(43, 143, 255, 0.3);
+}
+
+/* CARD DO EXERCÍCIO */
+.treino-checking-page .exercicio-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.treino-checking-page .exercicio-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #1c2a3a;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.treino-checking-page .exercicio-wrapper:hover .exercicio-img {
+  border-color: #2b8fff;
+  transform: scale(1.05);
+}
+
+.treino-checking-page .exercicio-wrapper.feito .exercicio-img {
+  border-color: #00ff88;
+  filter: brightness(0.8) saturate(0.8);
+}
+
+/* INFORMAÇÕES DO EXERCÍCIO */
+.treino-checking-page .info {
+  flex: 1;
+}
+
+.treino-checking-page .info h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #68c1ff;
+  margin: 0 0 10px 0;
+  background: linear-gradient(135deg, #68c1ff 0%, #2b8fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.treino-checking-page .info p {
+  margin: 4px 0;
+  color: #b6c7d9;
+  font-size: 0.95rem;
+}
+
+.treino-checking-page .info strong {
+  color: #68c1ff;
+  font-weight: 600;
+}
+
+.treino-checking-page .descricao {
+  margin-top: 10px !important;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 3px solid #2b8fff;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.treino-checking-page .exercicio-wrapper.feito .descricao {
+  border-left-color: #00ff88;
+}
+
+/* BOTÃO CONCLUIR SÉRIE */
+.treino-checking-page .btn-concluir-serie {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  color: #0a0f1a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  display: block;
+  margin: 40px auto 0;
+  box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.treino-checking-page .btn-concluir-serie::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.treino-checking-page .btn-concluir-serie:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 255, 136, 0.4);
+}
+
+.treino-checking-page .btn-concluir-serie:hover::before {
+  left: 100%;
+}
+
+/* REMOÇÃO DO HISTÓRICO (conforme solicitado) */
+.treino-checking-page .btn-historico,
+.treino-checking-page .historico-barra {
+  display: none;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+  .treino-checking-page {
+    padding: 15px;
+  }
+  
+  .treino-checking-page .header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  
+  .treino-checking-page .header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .treino-checking-page .exercicio-card {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .treino-checking-page .exercicio-img {
+    width: 100%;
+    height: 200px;
+    align-self: center;
+  }
+  
+  .treino-checking-page .exercicio-wrapper {
+    padding: 15px;
+  }
+  
+  .treino-checking-page .check-container {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+  
+  .treino-checking-page .btn-concluir-serie {
+    width: 100%;
+    margin: 30px auto 0;
+  }
+}
+
+/* ANIMAÇÕES */
+@keyframes checking-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.treino-checking-page .exercicios-list {
+  animation: checking-fadeIn 0.6s ease-out;
+}
+
+.treino-checking-page .exercicio-wrapper {
+  animation: checking-fadeIn 0.6s ease-out;
+}
+
+/* EFEITO DE PULSO PARA EXERCÍCIOS CONCLUÍDOS */
+@keyframes pulse-concluido {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+}
+
+.treino-checking-page .exercicio-wrapper.feito {
+  animation: pulse-concluido 2s infinite;
+}
